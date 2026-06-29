@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume — Yash Jain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Resume page additions ── */
+    .resume-page { padding: 8rem 0 4rem; min-height: 100svh; }
+    .resume-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
+
+    /* Print-style resume card */
+    .resume-card {
+      max-width: 860px; margin: 0 auto; background: #ffffff; color: #111827;
+      border-radius: var(--radius-lg); padding: 3rem; box-shadow: var(--shadow-lg);
+      font-family: 'Inter', sans-serif;
+    }
+    [data-theme="light"] .resume-card { box-shadow: 0 8px 40px rgba(0,0,0,0.1); }
+
+    .resume-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; gap: 1rem; flex-wrap: wrap; }
+    .resume-name { font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem; font-weight: 800; color: #111827; margin-bottom: 0.2rem; }
+    .resume-title { font-size: 1rem; color: #6366f1; font-weight: 600; margin-bottom: 0.75rem; }
+    .resume-contacts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .resume-contacts a, .resume-contacts span {
+      font-size: 0.78rem; color: #6b7280; display: flex; align-items: center; gap: 0.3rem;
+    }
+    .resume-contacts a:hover { color: #6366f1; }
+
+    .resume-divider { height: 2px; background: linear-gradient(90deg, #6366f1, #06b6d4); border-radius: 99px; margin: 1.25rem 0; }
+
+    .resume-section { margin-bottom: 1.5rem; }
+    .resume-section-title {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+      color: #6366f1; margin-bottom: 0.75rem;
+    }
+    .resume-summary { font-size: 0.88rem; color: #374151; line-height: 1.7; }
+
+    .resume-exp-item { margin-bottom: 1.1rem; }
+    .resume-exp-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.25rem; }
+    .resume-exp-title { font-weight: 700; font-size: 0.92rem; color: #111827; }
+    .resume-exp-company { font-size: 0.85rem; color: #6366f1; font-weight: 600; }
+    .resume-exp-date { font-size: 0.78rem; color: #9ca3af; }
+    .resume-exp-bullets { margin-top: 0.4rem; padding-left: 1rem; }
+    .resume-exp-bullets li { font-size: 0.84rem; color: #374151; list-style: disc; margin-bottom: 0.2rem; line-height: 1.6; }
+
+    .resume-edu-item { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 0.75rem; }
+    .resume-edu-degree { font-weight: 700; font-size: 0.92rem; color: #111827; }
+    .resume-edu-school { font-size: 0.85rem; color: #6b7280; }
+    .resume-edu-year { font-size: 0.78rem; color: #9ca3af; }
+
+    .resume-skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; }
+    .resume-skill-group { }
+    .resume-skill-group strong { font-size: 0.8rem; color: #374151; font-weight: 700; display: block; margin-bottom: 0.3rem; }
+    .resume-skill-group p { font-size: 0.8rem; color: #6b7280; line-height: 1.6; }
+
+    .resume-projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .resume-project { border: 1px solid #e5e7eb; border-radius: 8px; padding: 0.75rem; }
+    .resume-project h5 { font-size: 0.88rem; color: #111827; margin-bottom: 0.2rem; }
+    .resume-project p { font-size: 0.78rem; color: #6b7280; line-height: 1.5; }
+    .resume-project-tags { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.4rem; }
+    .resume-project-tags span { font-size: 0.68rem; background: #f3f4f6; color: #4f46e5; padding: 0.1rem 0.5rem; border-radius: 99px; }
+
+    .cert-grid-resume { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .cert-grid-resume span { font-size: 0.78rem; background: #eff6ff; color: #3b82f6; padding: 0.2rem 0.6rem; border-radius: 99px; border: 1px solid #bfdbfe; }
+
+    .achieve-list-resume { display: flex; flex-direction: column; gap: 0.4rem; }
+    .achieve-list-resume li { font-size: 0.84rem; color: #374151; list-style: disc; margin-left: 1rem; }
+
+    @media print {
+      #navbar, #loader, #cursor-dot, #cursor-ring, #scroll-progress, .resume-actions, #back-to-top { display: none !important; }
+      .resume-page { padding: 0; }
+      .resume-card { box-shadow: none; border-radius: 0; padding: 2rem; max-width: 100%; }
+      body { background: #fff; }
+    }
+    @media (max-width: 600px) {
+      .resume-projects-grid { grid-template-columns: 1fr; }
+      .resume-card { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">YJ</div>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div id="scroll-progress"></div>
+
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">YJ<span class="dot">.</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main class="resume-page">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:2rem">
+        <span class="section-label">Career Document</span>
+        <h2>My Resume</h2>
+      </div>
+
+      <div class="resume-actions">
+        <a href="https://drive.google.com/drive/u/0/home" download class="btn-primary"><i class="fas fa-download"></i> Download PDF</a>
+        <button onclick="window.print()" class="btn-ghost"><i class="fas fa-print"></i> Print Resume</button>
+        <a href="index.html" class="btn-ghost"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+      </div>
+
+      <!-- ══ RESUME CARD ══ -->
+      <div class="resume-card">
+
+        <!-- Header -->
+        <div class="resume-header">
+          <div>
+            <h1 class="resume-name">Yash Jain</h1>
+            <p class="resume-title">Software Developer · Power BI Developer · AI & ML Enthusiast</p>
+            <div class="resume-contacts">
+              <a href="mailto:yashj4640@gmail.com"><i class="fas fa-envelope"></i> yashj4640@gmail.com</a>
+              <span>|</span>
+              <a href="mailto:yash_jain24@mru.ac.in"><i class="fas fa-university"></i> yash_jain24@mru.ac.in</a>
+              <span>|</span>
+              <a href="https://linkedin.com/in/yash-jain" target="_blank"><i class="fab fa-linkedin"></i> linkedin.com/in/yash-jain</a>
+              <span>|</span>
+              <a href="https://github.com/yash-jain" target="_blank"><i class="fab fa-github"></i> github.com/yash-jain</a>
+              <span>|</span>
+              <span><i class="fas fa-map-marker-alt"></i> Haryana, India</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="resume-divider"></div>
+
+        <!-- Summary -->
+        <div class="resume-section">
+          <p class="resume-section-title">Professional Summary</p>
+          <p class="resume-summary">B.Tech Computer Science Engineering student at Manav Rachna University specialising in AI & Data Analytics. Currently interning as Software Developer at i2vSystems, Gurugram. Skilled in Python, Power BI, JavaScript, and machine learning. Recipient of the Vice Chancellor Award 2025 and Dean's List 2024. Active hackathon participant (Google, SIH, IIT) and AIML Innovation Club organiser. Passionate about building scalable software, interactive dashboards, and data-driven solutions.</p>
+        </div>
+
+        <div class="resume-divider"></div>
+
+        <!-- Experience -->
+        <div class="resume-section">
+          <p class="resume-section-title">Experience</p>
+          <div class="resume-exp-item">
+            <div class="resume-exp-header">
+              <div>
+                <span class="resume-exp-title">Software Developer Intern</span>
+                <span style="color:#9ca3af;font-size:0.85rem"> · </span>
+                <span class="resume-exp-company">i2vSystems, Gurugram</span>
+              </div>
+              <span class="resume-exp-date">June 2026 – August 2026</span>
+            </div>
+            <ul class="resume-exp-bullets">
+              <li>Developed and shipped software application features within an Agile cross-functional team</li>
+              <li>Built responsive, accessible user interfaces using modern frontend technologies</li>
+              <li>Debugged production issues and maintained clean, well-documented codebase</li>
+              <li>Collaborated with senior engineers across the full software development lifecycle</li>
+            </ul>
+          </div>
+          <div class="resume-exp-item">
+            <div class="resume-exp-header">
+              <div>
+                <span class="resume-exp-title">AIML Innovation Club — Organiser</span>
+                <span style="color:#9ca3af;font-size:0.85rem"> · </span>
+                <span class="resume-exp-company">Manav Rachna University</span>
+              </div>
+              <span class="resume-exp-date">2026 – Present</span>
+            </div>
+            <ul class="resume-exp-bullets">
+              <li>Organised AI/ML workshops and peer-learning sessions for 100+ students</li>
+              <li>Coordinated Hackathon Organising Committee — managed participant logistics and event execution</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="resume-divider"></div>
+
+        <!-- Education -->
+        <div class="resume-section">
+          <p class="resume-section-title">Education</p>
+          <div class="resume-edu-item">
+            <div>
+              <p class="resume-edu-degree">B.Tech — Computer Science Engineering (AI & Data Analytics)</p>
+              <p class="resume-edu-school">Manav Rachna University · Faridabad, Haryana</p>
+              <p style="font-size:0.78rem;color:#6b7280">Relevant: AI, Linear Regression, Data Structures, DBMS · AIML Innovation Club Member</p>
+            </div>
+            <span class="resume-edu-year">2024 – 2028</span>
+          </div>
+          <div class="resume-edu-item">
+            <div>
+              <p class="resume-edu-degree">Class XII — Non-Medical (Physics · Chemistry · Mathematics)</p>
+              <p class="resume-edu-school">Indus Public School, Jind</p>
+            </div>
+            <span class="resume-edu-year">2023</span>
+          </div>
+          <div class="resume-edu-item">
+            <div>
+              <p class="resume-edu-degree">Class X — Secondary School</p>
+              <p class="resume-edu-school">Indus Public School, Jind</p>
+            </div>
+            <span class="resume-edu-year">2021</span>
+          </div>
+        </div>
+
+        <div class="resume-divider"></div>
+
+        <!-- Skills -->
+        <div class="resume-section">
+          <p class="resume-section-title">Technical Skills</p>
+          <div class="resume-skills-grid">
+            <div class="resume-skill-group"><strong>Languages</strong><p>Python, C, Java, JavaScript, SQL, HTML5, CSS3</p></div>
+            <div class="resume-skill-group"><strong>Web Development</strong><p>Bootstrap, React, Firebase, Responsive Design, Chart.js, Mapbox</p></div>
+            <div class="resume-skill-group"><strong>Business Intelligence</strong><p>Power BI, DAX, Power Query, Tableau, Excel</p></div>
+            <div class="resume-skill-group"><strong>AI / Machine Learning</strong><p>Pandas, NumPy, Scikit-Learn, Matplotlib, ANN, NLP, Decision Tree</p></div>
+            <div class="resume-skill-group"><strong>Database</strong><p>MySQL, Firebase, Google Sheets</p></div>
+            <div class="resume-skill-group"><strong>Tools</strong><p>Git, GitHub, VS Code, Google Colab, AppSheet, GIS, Canva</p></div>
+          </div>
+        </div>
+
+        <div class="resume-divider"></div>
+
+        <!-- Projects -->
+        <div class="resume-section">
+          <p class="resume-section-title">Projects</p>
+          <div class="resume-projects-grid">
+            <div class="resume-project">
+              <h5>Walmart Sales Dashboard</h5>
+              <p>Executive Power BI dashboard with DAX measures, Power Query ETL, regional sales KPIs, category breakdown, and interactive slicers.</p>
+              <div class="resume-project-tags"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Excel</span></div>
+            </div>
+            <div class="resume-project">
+              <h5>Student Dropout Prediction</h5>
+              <p>ML pipeline (Decision Tree + SMOTE) predicting at-risk students on imbalanced datasets with high accuracy.</p>
+              <div class="resume-project-tags"><span>Python</span><span>Scikit-Learn</span><span>SMOTE</span></div>
+            </div>
+            <div class="resume-project">
+              <h5>Hidden Trails — Tourism Platform</h5>
+              <p>Full-featured tourism app with Mapbox integration, hotel/restaurant listings, and responsive modern UI.</p>
+              <div class="resume-project-tags"><span>React</span><span>Mapbox</span><span>Chart.js</span></div>
+            </div>
+            <div class="resume-project">
+              <h5>Hand Gesture Recognition</h5>
+              <p>Real-time touchless control using Python, OpenCV, and MediaPipe for gesture detection.</p>
+              <div class="resume-project-tags"><span>Python</span><span>OpenCV</span><span>MediaPipe</span></div>
+            </div>
+            <div class="resume-project">
+              <h5>UrbanPulse AI</h5>
+              <p>Civic complaint classifier using ANN and NLP to auto-route issues to correct department.</p>
+              <div class="resume-project-tags"><span>Python</span><span>ANN</span><span>NLP</span></div>
+            </div>
+            <div class="resume-project">
+              <h5>UniTap — Smart Campus ID</h5>
+              <p>NFC & QR digital campus identity with Firebase backend for contactless attendance.</p>
+              <div class="resume-project-tags"><span>Firebase</span><span>JavaScript</span><span>NFC</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="resume-divider"></div>
+
+        <!-- Certs & Achievements -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;flex-wrap:wrap">
+          <div class="resume-section">
+            <p class="resume-section-title">Certifications</p>
+            <div class="cert-grid-resume">
+              <span>IBM Cloud Computing</span>
+              <span>IBM Artificial Intelligence</span>
+              <span>CampusCrew 100K Milestone</span>
+              <span>Google Hackathon</span>
+              <span>SIH Participant</span>
+              <span>IIT Hackathon</span>
+            </div>
+          </div>
+          <div class="resume-section">
+            <p class="resume-section-title">Achievements</p>
+            <ul class="achieve-list-resume">
+              <li>Vice Chancellor Award 2025 — Excellence in academics & innovation</li>
+              <li>Dean's List 2024 — Top 5% academic performance at MRU</li>
+              <li>Hackathon Participant — Google · SIH · IIT</li>
+              <li>Tech Events — Mythoverse · AI Conclaves · Cross-University</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="resume-divider"></div>
+
+        <!-- Languages & Interests -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">
+          <div class="resume-section" style="margin-bottom:0">
+            <p class="resume-section-title">Languages</p>
+            <p style="font-size:0.84rem;color:#374151">English (Professional) · Hindi (Native)</p>
+          </div>
+          <div class="resume-section" style="margin-bottom:0">
+            <p class="resume-section-title">Interests</p>
+            <p style="font-size:0.84rem;color:#374151">Open Source · Data Journalism · Geospatial Analytics · Competitive Programming · Tech Blogging</p>
+          </div>
+        </div>
+
+      </div><!-- /resume-card -->
+    </div>
+  </main>
+
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:1.5rem">
+        <p>© 2026 Yash Jain · <a href="index.html" style="color:var(--accent2)">Back to Portfolio</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

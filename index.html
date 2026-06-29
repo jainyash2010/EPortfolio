@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Yash Jain – Software Developer, Power BI Developer, AI & ML Enthusiast. B.Tech CSE at Manav Rachna University." />
+  <meta name="keywords" content="Yash Jain, Software Developer, Power BI, Python, Web Developer, AI ML, Portfolio" />
+  <meta name="author" content="Yash Jain" />
+  <title>Yash Jain · Developer Portfolio</title>
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══ LOADER ══ -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">YJ</div>
+      <div class="loader-bar"><span></span></div>
+      <p class="loader-text">Initializing…</p>
+    </div>
+  </div>
+
+  <!-- ══ CURSOR ══ -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ══ SCROLL PROGRESS ══ -->
+  <div id="scroll-progress"></div>
+
+  <!-- ══ NAV ══ -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">YJ<span class="dot">.</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="education.html">Education</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="theme-toggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+      <a href="assets/resume/Yash_Jain_Resume.pdf" download class="btn-primary btn-sm">Resume <i class="fas fa-download"></i></a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section id="hero">
+    <canvas id="particles-canvas"></canvas>
+    <div class="hero-content">
+      <p class="hero-eyebrow" data-aos="fade-up">👋 Hello, I'm</p>
+      <h1 class="hero-name" data-aos="fade-up" data-aos-delay="100">Yash Jain<span class="dot">.</span></h1>
+      <div class="hero-typed-wrapper" data-aos="fade-up" data-aos-delay="200">
+        <span class="typed-static">I build </span>
+        <span id="typed-text"></span><span class="typed-cursor">|</span>
+      </div>
+      <p class="hero-pill" data-aos="fade-up" data-aos-delay="250">Available for internships, freelance projects, and collaborative opportunities</p>
+      <p class="hero-desc" data-aos="fade-up" data-aos-delay="300">
+        B.Tech CSE · Manav Rachna University · Software Developer Intern at i2vSystems<br/>
+        I create polished web experiences, business intelligence dashboards, and AI-powered solutions that turn complex ideas into measurable impact.
+      </p>
+      <div class="hero-cta" data-aos="fade-up" data-aos-delay="400">
+        <a href="projects.html" class="btn-primary">View Projects <i class="fas fa-arrow-right"></i></a>
+        <a href="contact.html" class="btn-ghost">Get in Touch</a>
+      </div>
+      <div class="page-link-grid" data-aos="fade-up" data-aos-delay="450">
+        <a href="projects.html" class="page-link-card glass"><i class="fas fa-code"></i><span>Projects</span></a>
+        <a href="experience.html" class="page-link-card glass"><i class="fas fa-briefcase"></i><span>Experience</span></a>
+        <a href="education.html" class="page-link-card glass"><i class="fas fa-graduation-cap"></i><span>Education</span></a>
+        <a href="contact.html" class="page-link-card glass"><i class="fas fa-envelope"></i><span>Contact</span></a>
+      </div>
+      <div class="hero-stats" data-aos="fade-up" data-aos-delay="500">
+        <div class="stat"><span class="stat-num" data-target="6">0</span><span class="stat-plus">+</span><p>Projects</p></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="4">0</span><span class="stat-plus">+</span><p>Certifications</p></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="3">0</span><span class="stat-plus">+</span><p>Hackathons</p></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="10">0</span><span class="stat-plus">+</span><p>Technologies</p></div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint"><span>scroll</span><i class="fas fa-chevron-down"></i></div>
+  </section>
+
+  <!-- ══ ABOUT ══ -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Get to know me</span>
+        <h2>About Me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-photo-col" data-aos="fade-right">
+          <div class="about-photo-frame">
+            <div class="about-photo-placeholder">
+              <span>YJ</span>
+            </div>
+            <div class="about-badge about-badge-1"><i class="fas fa-code"></i> Developer</div>
+            <div class="about-badge about-badge-2"><i class="fas fa-chart-bar"></i> BI</div>
+            <div class="about-badge about-badge-3"><i class="fas fa-brain"></i> AI/ML</div>
+          </div>
+        </div>
+        <div class="about-text-col" data-aos="fade-left">
+          <h3>Crafting solutions at the intersection of data, AI, and design.</h3>
+          <p>I'm a Computer Science Engineering student at Manav Rachna University, specialising in AI & Data Analytics. Currently interning as a Software Developer at <strong>i2vSystems, Gurugram</strong> — building responsive UIs and collaborating with a professional dev team.</p>
+          <p>I'm equally at home writing a Python ML pipeline, building a Power BI executive dashboard, or shipping a responsive web app. I believe good software is both technically solid and genuinely useful.</p>
+          <p>Outside of code: I organise AI/ML workshops at MRU's AIML Innovation Club, compete in hackathons (Google, SIH, IIT), and explore geospatial data for fun.</p>
+          <div class="about-highlights">
+            <div class="highlight-item"><i class="fas fa-graduation-cap"></i><div><strong>B.Tech CSE (AI & Data Analytics)</strong><span>Manav Rachna University, 2024–28</span></div></div>
+            <div class="highlight-item"><i class="fas fa-briefcase"></i><div><strong>Software Developer Intern</strong><span>i2vSystems · Gurugram · June–Aug 2026</span></div></div>
+            <div class="highlight-item"><i class="fas fa-trophy"></i><div><strong>Vice Chancellor Award 2025</strong><span>Excellence in academics & innovation</span></div></div>
+            <div class="highlight-item"><i class="fas fa-map-marker-alt"></i><div><strong>Based in Haryana, India</strong><span>Open to remote & relocation</span></div></div>
+          </div>
+          <div class="about-cta">
+            <a href="assets/resume/Yash_Jain_Resume.pdf" download class="btn-primary">Download Resume <i class="fas fa-download"></i></a>
+            <a href="https://linkedin.com/in/yash-jain" target="_blank" class="btn-ghost"><i class="fab fa-linkedin"></i> LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ EXPERIENCE ══ -->
+  <section id="experience" class="section section-alt">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Work</span>
+        <h2>Experience</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item" data-aos="fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass">
+            <div class="timeline-header">
+              <div>
+                <h3>Software Developer Intern</h3>
+                <span class="timeline-company">i2vSystems</span>
+              </div>
+              <span class="timeline-date">Jun 2026 – Aug 2026</span>
+            </div>
+            <p class="timeline-location"><i class="fas fa-map-marker-alt"></i> Gurugram, Haryana</p>
+            <ul class="timeline-list">
+              <li>Developed and shipped software application features within an Agile team</li>
+              <li>Built responsive, accessible user interfaces using modern frontend technologies</li>
+              <li>Debugged production issues and maintained clean, documented code</li>
+              <li>Collaborated cross-functionally with senior engineers on the full SDLC</li>
+            </ul>
+            <div class="timeline-tags">
+              <span>JavaScript</span><span>HTML/CSS</span><span>Git</span><span>Agile</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass">
+            <div class="timeline-header">
+              <div>
+                <h3>AIML Innovation Club — Organiser</h3>
+                <span class="timeline-company">Manav Rachna University</span>
+              </div>
+              <span class="timeline-date">2026 – Present</span>
+            </div>
+            <p class="timeline-location"><i class="fas fa-map-marker-alt"></i> Faridabad, Haryana</p>
+            <ul class="timeline-list">
+              <li>Organised AI/ML workshops and peer-learning sessions for 100+ students</li>
+              <li>Led the Hackathon Organising Committee for university-level events</li>
+              <li>Coordinated participant management and event logistics end-to-end</li>
+            </ul>
+            <div class="timeline-tags">
+              <span>Leadership</span><span>AI/ML</span><span>Event Management</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ EDUCATION ══ -->
+  <section id="education" class="section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Academic background</span>
+        <h2>Education</h2>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card glass" data-aos="fade-up">
+          <div class="edu-icon"><i class="fas fa-university"></i></div>
+          <div class="edu-content">
+            <h3>B.Tech – Computer Science Engineering</h3>
+            <span class="edu-spec">AI & Data Analytics</span>
+            <p class="edu-school">Manav Rachna University</p>
+            <p class="edu-year">2024 – 2028</p>
+            <p class="edu-desc">Coursework: AI, Linear Regression, Data Structures, DBMS. Active member of AIML Innovation Club.</p>
+          </div>
+        </div>
+        <div class="edu-card glass" data-aos="fade-up" data-aos-delay="100">
+          <div class="edu-icon"><i class="fas fa-school"></i></div>
+          <div class="edu-content">
+            <h3>Class XII — Non-Medical</h3>
+            <span class="edu-spec">Physics · Chemistry · Mathematics</span>
+            <p class="edu-school">Indus Public School, Jind</p>
+            <p class="edu-year">2023</p>
+          </div>
+        </div>
+        <div class="edu-card glass" data-aos="fade-up" data-aos-delay="200">
+          <div class="edu-icon"><i class="fas fa-book"></i></div>
+          <div class="edu-content">
+            <h3>Class X — Secondary School</h3>
+            <span class="edu-spec">Core Sciences & Mathematics</span>
+            <p class="edu-school">Indus Public School, Jind</p>
+            <p class="edu-year">2021</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SKILLS ══ -->
+  <section id="skills" class="section section-alt">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">What I work with</span>
+        <h2>Skills & Technologies</h2>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-category glass" data-aos="fade-up">
+          <div class="skill-cat-header"><i class="fas fa-code"></i><h4>Languages</h4></div>
+          <div class="skill-pills">
+            <span class="pill">Python</span><span class="pill">C</span><span class="pill">Java</span>
+            <span class="pill">JavaScript</span><span class="pill">SQL</span><span class="pill">HTML5</span><span class="pill">CSS3</span>
+          </div>
+        </div>
+
+        <div class="skill-category glass" data-aos="fade-up" data-aos-delay="50">
+          <div class="skill-cat-header"><i class="fas fa-globe"></i><h4>Web Development</h4></div>
+          <div class="skill-pills">
+            <span class="pill">Bootstrap</span><span class="pill">React</span><span class="pill">Responsive Design</span>
+            <span class="pill">Firebase</span><span class="pill">Chart.js</span><span class="pill">Mapbox</span>
+          </div>
+        </div>
+
+        <div class="skill-category glass" data-aos="fade-up" data-aos-delay="100">
+          <div class="skill-cat-header"><i class="fas fa-chart-bar"></i><h4>Business Intelligence</h4></div>
+          <div class="skill-pills">
+            <span class="pill pill-accent">Power BI</span><span class="pill">Power Query</span><span class="pill">DAX</span>
+            <span class="pill">Tableau</span><span class="pill">Excel</span><span class="pill">Dashboard Design</span>
+          </div>
+        </div>
+
+        <div class="skill-category glass" data-aos="fade-up" data-aos-delay="150">
+          <div class="skill-cat-header"><i class="fas fa-brain"></i><h4>AI / Machine Learning</h4></div>
+          <div class="skill-pills">
+            <span class="pill">Pandas</span><span class="pill">NumPy</span><span class="pill">Scikit-Learn</span>
+            <span class="pill">Matplotlib</span><span class="pill">ANN</span><span class="pill">NLP</span>
+            <span class="pill">Decision Tree</span><span class="pill">Linear Regression</span>
+          </div>
+        </div>
+
+        <div class="skill-category glass" data-aos="fade-up" data-aos-delay="200">
+          <div class="skill-cat-header"><i class="fas fa-database"></i><h4>Database</h4></div>
+          <div class="skill-pills">
+            <span class="pill">MySQL</span><span class="pill">Firebase</span><span class="pill">Google Sheets</span>
+          </div>
+        </div>
+
+        <div class="skill-category glass" data-aos="fade-up" data-aos-delay="250">
+          <div class="skill-cat-header"><i class="fas fa-tools"></i><h4>Tools & Platforms</h4></div>
+          <div class="skill-pills">
+            <span class="pill">Git</span><span class="pill">GitHub</span><span class="pill">VS Code</span>
+            <span class="pill">Google Colab</span><span class="pill">AppSheet</span><span class="pill">Canva</span><span class="pill">GIS</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Proficiency bars -->
+      <div class="proficiency-bars" data-aos="fade-up" data-aos-delay="100">
+        <h4 class="proficiency-title">Core Proficiencies</h4>
+        <div class="bar-row">
+          <span>Python</span>
+          <div class="bar-track"><div class="bar-fill" data-width="88"></div></div>
+          <span class="bar-pct">88%</span>
+        </div>
+        <div class="bar-row">
+          <span>Power BI / DAX</span>
+          <div class="bar-track"><div class="bar-fill" data-width="82"></div></div>
+          <span class="bar-pct">82%</span>
+        </div>
+        <div class="bar-row">
+          <span>HTML / CSS / JavaScript</span>
+          <div class="bar-track"><div class="bar-fill" data-width="85"></div></div>
+          <span class="bar-pct">85%</span>
+        </div>
+        <div class="bar-row">
+          <span>Machine Learning</span>
+          <div class="bar-track"><div class="bar-fill" data-width="75"></div></div>
+          <span class="bar-pct">75%</span>
+        </div>
+        <div class="bar-row">
+          <span>SQL / Databases</span>
+          <div class="bar-track"><div class="bar-fill" data-width="78"></div></div>
+          <span class="bar-pct">78%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PROJECTS ══ -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">What I've built</span>
+        <h2>Projects</h2>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="project-filters" data-aos="fade-up">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Web Dev</button>
+        <button class="filter-btn" data-filter="ml">AI / ML</button>
+        <button class="filter-btn" data-filter="bi">Power BI</button>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Hidden Trails -->
+        <div class="project-card glass" data-category="web" data-aos="fade-up">
+          <div class="project-card-top">
+            <div class="project-icon-wrap"><i class="fas fa-map-marked-alt"></i></div>
+            <div class="project-links">
+              <a href="https://github.com/yash-jain" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              <a href="#" target="_blank" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+          <h3>Hidden Trails</h3>
+          <p>Full-featured tourism discovery platform with Google Maps integration, hotel listings, restaurant recommendations, and attraction pages.</p>
+          <div class="project-tags">
+            <span>React</span><span>Mapbox</span><span>Google Maps</span><span>Chart.js</span>
+          </div>
+          <span class="project-category-badge">Web Dev</span>
+        </div>
+
+        <!-- Maharashtra Tourism -->
+        <div class="project-card glass" data-category="web" data-aos="fade-up" data-aos-delay="50">
+          <div class="project-card-top">
+            <div class="project-icon-wrap"><i class="fas fa-landmark"></i></div>
+            <div class="project-links">
+              <a href="https://github.com/yash-jain" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <h3>Maharashtra Tourism</h3>
+          <p>Interactive city explorer showcasing tourist attractions, local cuisine, and cultural heritage with a rich, immersive UI.</p>
+          <div class="project-tags">
+            <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span>
+          </div>
+          <span class="project-category-badge">Web Dev</span>
+        </div>
+
+        <!-- Women Era Foundation -->
+        <div class="project-card glass" data-category="web" data-aos="fade-up" data-aos-delay="100">
+          <div class="project-card-top">
+            <div class="project-icon-wrap"><i class="fas fa-heart"></i></div>
+            <div class="project-links">
+              <a href="https://github.com/yash-jain" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <h3>Women Era Foundation</h3>
+          <p>NGO platform with gallery, online donation flow, and volunteer registration — designed for accessibility and trust.</p>
+          <div class="project-tags">
+            <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+          </div>
+          <span class="project-category-badge">Web Dev</span>
+        </div>
+
+        <!-- Student Dropout Prediction -->
+        <div class="project-card glass" data-category="ml" data-aos="fade-up" data-aos-delay="50">
+          <div class="project-card-top">
+            <div class="project-icon-wrap"><i class="fas fa-graduation-cap"></i></div>
+            <div class="project-links">
+              <a href="https://github.com/yash-jain" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <h3>Student Dropout Prediction</h3>
+          <p>ML pipeline using Decision Tree and SMOTE oversampling to predict at-risk students with high accuracy on imbalanced datasets.</p>
+          <div class="project-tags">
+            <span>Python</span><span>Decision Tree</span><span>SMOTE</span><span>Scikit-Learn</span>
+          </div>
+          <span class="project-category-badge">AI / ML</span>
+        </div>
+
+        <!-- Hand Gesture Recognition -->
+        <div class="project-card glass" data-category="ml" data-aos="fade-up" data-aos-delay="100">
+          <div class="project-card-top">
+            <div class="project-icon-wrap"><i class="fas fa-hand-paper"></i></div>
+            <div class="project-links">
+              <a href="https://github.com/yash-jain" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <h3>Hand Gesture Recognition</h3>
+          <p>Real-time gesture detection using Python, OpenCV, and MediaPipe — enabling touchless computer control and accessibility.</p>
+          <div class="project-tags">
+            <span>Python</span><span>OpenCV</span><span>MediaPipe</span>
+          </div>
+          <span class="project-category-badge">AI / ML</span>
+        </div>
+
+        <!-- UrbanPulse AI -->
+        <div class="project-card glass" data-category="ml" data-aos="fade-up" data-aos-delay="150">
+          <div class="project-card-top">
+            <div class="project-icon-wrap"><i class="fas fa-city"></i></div>
+            <div class="project-links">
+              <a href="https://github.com/yash-jain" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <h3>UrbanPulse AI</h3>
+          <p>Complaint classification system using ANN and NLP to route civic issues to the correct department automatically.</p>
+          <div class="project-tags">
+            <span>Python</span><span>ANN</span><span>NLP</span><span>Scikit-Learn</span>
+          </div>
+          <span class="project-category-badge">AI / ML</span>
+        </div>
+
+        <!-- Walmart Sales Dashboard -->
+        <div class="project-card glass project-card-featured" data-category="bi" data-aos="fade-up">
+          <div class="project-card-top">
+            <div class="project-icon-wrap"><i class="fas fa-chart-line"></i></div>
+            <div class="project-links">
+              <a href="#powerbi" title="View Details"><i class="fas fa-eye"></i></a>
+            </div>
+          </div>
+          <h3>Walmart Sales Dashboard</h3>
+          <p>Executive-grade Power BI dashboard with sales analysis, regional breakdown, category KPIs, monthly trends, and interactive slicers for business decision-making.</p>
+          <div class="project-tags">
+            <span>Power BI</span><span>DAX</span><span>Power Query</span><span>Excel</span>
+          </div>
+          <span class="project-category-badge">Power BI</span>
+        </div>
+
+        <!-- UniTap -->
+        <div class="project-card glass" data-category="web" data-aos="fade-up" data-aos-delay="50">
+          <div class="project-card-top">
+            <div class="project-icon-wrap"><i class="fas fa-id-card"></i></div>
+            <div class="project-links">
+              <a href="https://github.com/yash-jain" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <h3>UniTap – Smart Campus ID</h3>
+          <p>NFC and QR-based digital campus identity system with Firebase backend, enabling contactless attendance and access.</p>
+          <div class="project-tags">
+            <span>NFC</span><span>Firebase</span><span>JavaScript</span><span>QR</span>
+          </div>
+          <span class="project-category-badge">Web Dev</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ POWER BI ══ -->
+  <section id="powerbi" class="section section-alt">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Data storytelling</span>
+        <h2>Power BI — Walmart Dashboard</h2>
+      </div>
+      <div class="powerbi-layout">
+        <div class="powerbi-desc" data-aos="fade-right">
+          <h3>Executive Sales Intelligence Dashboard</h3>
+          <p>A production-grade Power BI report built for a Walmart retail dataset. Transforms raw transactional data into actionable business insights — from top-line KPIs to granular regional and category analysis.</p>
+
+          <div class="powerbi-tools">
+            <h4>Tools Used</h4>
+            <div class="tool-pills">
+              <span><i class="fas fa-chart-bar"></i> Power BI Desktop</span>
+              <span><i class="fas fa-filter"></i> Power Query</span>
+              <span><i class="fas fa-code"></i> DAX</span>
+              <span><i class="fas fa-file-excel"></i> Excel</span>
+            </div>
+          </div>
+
+          <div class="powerbi-kpis">
+            <h4>Dashboard KPIs</h4>
+            <div class="kpi-grid">
+              <div class="kpi-card glass"><i class="fas fa-dollar-sign"></i><span>Total Revenue</span></div>
+              <div class="kpi-card glass"><i class="fas fa-chart-line"></i><span>Sales Growth %</span></div>
+              <div class="kpi-card glass"><i class="fas fa-tags"></i><span>Profit Margin</span></div>
+              <div class="kpi-card glass"><i class="fas fa-map"></i><span>Regional Sales</span></div>
+              <div class="kpi-card glass"><i class="fas fa-boxes"></i><span>Category Split</span></div>
+              <div class="kpi-card glass"><i class="fas fa-calendar"></i><span>Monthly Trend</span></div>
+            </div>
+          </div>
+
+          <div class="powerbi-learnings">
+            <h4>Key Learnings</h4>
+            <ul>
+              <li><i class="fas fa-check-circle"></i> Advanced DAX measures for time-intelligence</li>
+              <li><i class="fas fa-check-circle"></i> Power Query ETL pipelines for messy retail data</li>
+              <li><i class="fas fa-check-circle"></i> Drill-through pages and cross-filtering design</li>
+              <li><i class="fas fa-check-circle"></i> Executive-level visual hierarchy and layout principles</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="powerbi-preview" data-aos="fade-left">
+          <!-- Dashboard mockup panels -->
+          <div class="dashboard-mockup glass">
+            <div class="dash-header">
+              <span class="dash-title">Walmart Sales Dashboard</span>
+              <div class="dash-controls"><span></span><span></span><span></span></div>
+            </div>
+            <div class="dash-kpi-row">
+              <div class="dash-kpi"><p class="dash-kpi-val">$2.4M</p><p class="dash-kpi-label">Revenue</p></div>
+              <div class="dash-kpi"><p class="dash-kpi-val">+14%</p><p class="dash-kpi-label">Growth</p></div>
+              <div class="dash-kpi"><p class="dash-kpi-val">18.3%</p><p class="dash-kpi-label">Margin</p></div>
+              <div class="dash-kpi"><p class="dash-kpi-val">4,821</p><p class="dash-kpi-label">Orders</p></div>
+            </div>
+            <div class="dash-charts">
+              <div class="dash-chart-block">
+                <p class="dash-chart-label">Monthly Revenue Trend</p>
+                <div class="dash-bar-chart">
+                  <div class="dash-bar" style="height:55%"></div>
+                  <div class="dash-bar" style="height:70%"></div>
+                  <div class="dash-bar" style="height:60%"></div>
+                  <div class="dash-bar" style="height:80%"></div>
+                  <div class="dash-bar" style="height:65%"></div>
+                  <div class="dash-bar" style="height:90%"></div>
+                  <div class="dash-bar" style="height:75%"></div>
+                  <div class="dash-bar" style="height:85%"></div>
+                  <div class="dash-bar" style="height:95%"></div>
+                  <div class="dash-bar" style="height:100%"></div>
+                  <div class="dash-bar" style="height:88%"></div>
+                  <div class="dash-bar" style="height:92%"></div>
+                </div>
+              </div>
+              <div class="dash-chart-block">
+                <p class="dash-chart-label">Category Breakdown</p>
+                <div class="dash-donut-placeholder">
+                  <div class="donut-ring"></div>
+                  <div class="donut-center">82%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CERTIFICATIONS & ACHIEVEMENTS ══ -->
+  <section id="certifications" class="section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Recognition</span>
+        <h2>Certifications & Achievements</h2>
+      </div>
+      <div class="cert-achieve-grid">
+        <div>
+          <h4 class="sub-heading" data-aos="fade-up"><i class="fas fa-certificate"></i> Certifications</h4>
+          <div class="cert-list">
+            <div class="cert-card glass" data-aos="fade-up">
+              <div class="cert-icon ibm"><i class="fas fa-cloud"></i></div>
+              <div class="cert-content">
+                <h5>IBM Cloud Computing</h5>
+                <span>IBM · 2024</span>
+              </div>
+              <i class="fas fa-external-link-alt cert-link"></i>
+            </div>
+            <div class="cert-card glass" data-aos="fade-up" data-aos-delay="50">
+              <div class="cert-icon ibm"><i class="fas fa-robot"></i></div>
+              <div class="cert-content">
+                <h5>IBM Artificial Intelligence</h5>
+                <span>IBM · 2024</span>
+              </div>
+              <i class="fas fa-external-link-alt cert-link"></i>
+            </div>
+            <div class="cert-card glass" data-aos="fade-up" data-aos-delay="100">
+              <div class="cert-icon camp"><i class="fas fa-users"></i></div>
+              <div class="cert-content">
+                <h5>CampusCrew 100K Milestone</h5>
+                <span>CampusCrew · 2024</span>
+              </div>
+              <i class="fas fa-external-link-alt cert-link"></i>
+            </div>
+            <div class="cert-card glass" data-aos="fade-up" data-aos-delay="150">
+              <div class="cert-icon hack"><i class="fas fa-code-branch"></i></div>
+              <div class="cert-content">
+                <h5>Hackathon Participation</h5>
+                <span>Google · SIH · IIT · 2024–25</span>
+              </div>
+              <i class="fas fa-external-link-alt cert-link"></i>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="sub-heading" data-aos="fade-up"><i class="fas fa-trophy"></i> Achievements</h4>
+          <div class="achieve-list">
+            <div class="achieve-card glass" data-aos="fade-up">
+              <div class="achieve-badge gold"><i class="fas fa-star"></i></div>
+              <div>
+                <h5>Vice Chancellor Award 2025</h5>
+                <p>Excellence in academics & innovation at MRU</p>
+              </div>
+            </div>
+            <div class="achieve-card glass" data-aos="fade-up" data-aos-delay="50">
+              <div class="achieve-badge silver"><i class="fas fa-medal"></i></div>
+              <div>
+                <h5>Dean's List 2024</h5>
+                <p>Top 5% academic performance at MRU</p>
+              </div>
+            </div>
+            <div class="achieve-card glass" data-aos="fade-up" data-aos-delay="100">
+              <div class="achieve-badge bronze"><i class="fas fa-rocket"></i></div>
+              <div>
+                <h5>Hackathon Participant</h5>
+                <p>Google Hackathon · SIH · IIT Hackathon</p>
+              </div>
+            </div>
+            <div class="achieve-card glass" data-aos="fade-up" data-aos-delay="150">
+              <div class="achieve-badge blue"><i class="fas fa-microphone"></i></div>
+              <div>
+                <h5>Tech Events Speaker</h5>
+                <p>Mythoverse · AI Conclaves · Cross-University</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SERVICES ══ -->
+  <section id="services" class="section section-alt">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">What I offer</span>
+        <h2>Services</h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card glass" data-aos="fade-up">
+          <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+          <h4>Web Development</h4>
+          <p>Responsive, accessible web applications using HTML5, CSS3, Bootstrap, and JavaScript. From landing pages to full-featured portals.</p>
+        </div>
+        <div class="service-card glass" data-aos="fade-up" data-aos-delay="50">
+          <div class="service-icon"><i class="fas fa-chart-pie"></i></div>
+          <h4>Power BI Dashboards</h4>
+          <p>Executive-grade interactive dashboards with DAX measures, Power Query transformations, and beautiful visual layouts.</p>
+        </div>
+        <div class="service-card glass" data-aos="fade-up" data-aos-delay="100">
+          <div class="service-icon"><i class="fas fa-brain"></i></div>
+          <h4>AI / ML Solutions</h4>
+          <p>Python-based machine learning pipelines — from data cleaning and EDA to model training, evaluation, and deployment.</p>
+        </div>
+        <div class="service-card glass" data-aos="fade-up" data-aos-delay="150">
+          <div class="service-icon"><i class="fas fa-database"></i></div>
+          <h4>Data Analysis</h4>
+          <p>End-to-end data analysis using Pandas, NumPy, Matplotlib, and SQL — turning messy datasets into clean insights.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ══ -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Let's talk</span>
+        <h2>Get in Touch</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info" data-aos="fade-right">
+          <p>Open to internships, freelance projects, collaboration, or just a good tech conversation. Drop me a message.</p>
+          <div class="contact-items">
+            <a href="mailto:yashj4640@gmail.com" class="contact-item glass">
+              <i class="fas fa-envelope"></i>
+              <div><span>Email</span><strong>yashj4640@gmail.com</strong></div>
+            </a>
+            <a href="mailto:yash_jain24@mru.ac.in" class="contact-item glass">
+              <i class="fas fa-university"></i>
+              <div><span>Academic</span><strong>yash_jain24@mru.ac.in</strong></div>
+            </a>
+            <a href="https://linkedin.com/in/yash-jain" target="_blank" class="contact-item glass">
+              <i class="fab fa-linkedin"></i>
+              <div><span>LinkedIn</span><strong>linkedin.com/in/yash-jain</strong></div>
+            </a>
+            <a href="https://github.com/yash-jain" target="_blank" class="contact-item glass">
+              <i class="fab fa-github"></i>
+              <div><span>GitHub</span><strong>github.com/yash-jain</strong></div>
+            </a>
+          </div>
+        </div>
+        <div class="contact-form-wrap" data-aos="fade-left">
+          <form class="contact-form glass" id="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="What's this about?" />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about your project or opportunity…" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary btn-full">Send Message <i class="fas fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#hero" class="nav-logo footer-logo">YJ<span class="dot">.</span></a>
+          <p>Building at the intersection of data, AI, and design.</p>
+          <div class="footer-socials">
+            <a href="https://linkedin.com/in/yash-jain" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/yash-jain" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="mailto:yashj4640@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="footer-nav">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#powerbi">Power BI</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h5>Contact</h5>
+          <p><a href="mailto:yashj4640@gmail.com">yashj4640@gmail.com</a></p>
+          <p>Haryana, India</p>
+          <a href="https://drive.google.com/drive/u/0/home" download class="btn-primary btn-sm" style="margin-top:1rem">Download Resume</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Yash Jain. Crafted with <i class="fas fa-heart" style="color:var(--accent)"></i> and lots of coffee.</p>
+        <p class="footer-stack">Built with HTML · CSS · Vanilla JS</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══ BACK TO TOP ══ -->
+  <button id="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
